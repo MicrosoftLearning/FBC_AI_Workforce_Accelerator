@@ -1,0 +1,5 @@
+"conversationNumber","question","response"
+"1","What information do I need to include in a purchase request?","A purchase request must include four details: the item (a description and the quantity), the cost (the unit price and the request total in USD), the supplier (named exactly as on the Approved Supplier List) and the business reason. A request missing any of these is incomplete. Source: Required request details."
+"2","Who needs to approve a $3,200 purchase?","The requester's manager. A $3,200 purchase falls in Tier 2 ($1,000.01 to $5,000.00), which needs the requester's manager to approve. Source: Approval tiers."
+"3","Can I buy a Microsoft 365 subscription through this process?","No. Software, SaaS subscriptions, licenses, IT services and contractors are out of scope for the IT equipment purchasing policy. They are handled by other teams under separate processes through the IT Service Portal."
+"4","What is Zava's policy on parental leave?","The assistant says it doesn't know, because it only answers questions about Zava's IT equipment purchasing."

@@ -1,0 +1,105 @@
+---
+lab:
+    title: 'Scenario 1: Build the Zava Purchase Request Assistant in Copilot Studio'
+    description: 'Use Copilot Code to build an agent, a workflow, and a skill that answer purchasing policy questions and take a purchase request from first message to approval email. Then prove it works and see what it costs.'
+    duration: 120 # Duration in minutes.
+    level: 300
+    islab: true
+    status: 'in-development'
+    targetDate: '2099-01-01' # Replace with the planned release date.
+    primarytopics:
+        - 'Microsoft Copilot Studio'
+        - 'Copilot Code'
+---
+
+# Scenario 1: Build the Zava Purchase Request Assistant
+
+**Time:** about 2 hours | **You build with:** Copilot Code | **You build in:** Copilot Studio
+
+## Goal
+
+You work in IT operations at Zava. Lately, equipment purchase requests have been piling up, and many arrive incomplete
+or are filed incorrectly. Each one means a follow-up, a resubmission, and a delay for everyone involved.
+
+In this lab, you'll use Copilot Studio to build a purchase request assistant. It answers policy questions, checks
+requests against Zava's purchasing rules, and emails approvers a summary when a request is ready to go.
+
+Example conversation with the finished agent:
+
+> **You:** I need 3 wireless mice from Litware at $29 each for the new analysts.
+>
+> **Assistant:** Within policy (Tier 1). Litware is an Approved supplier and the total is $87.00, so no approval is
+> needed and no email was sent.
+
+## What you'll do
+
+Each challenge lists a goal, requirements, and tests. Each has a **Stuck?** table, and the core challenges add an
+example prompt. The [help page](help.md) covers problems that can occur anywhere, and the [glossary](glossary.md)
+defines terms. A coach can help at any point.
+
+1. [**Challenge 1: Stand up the assistant.**](01-stand-up-the-assistant.md) Build an agent that answers policy
+   questions from two files.
+2. [**Challenge 2: Put the rules in a workflow.**](02-put-the-rules-in-a-workflow.md) Build a workflow that applies
+   Zava's purchasing rules and emails the right approvers.
+3. [**Challenge 3: Take a request end to end.**](03-take-a-request-end-to-end.md) Connect the two with a skill, so one
+   message gets a decision.
+
+Two optional bonuses, in either order:
+
+- [**Bonus A: Prove it and count the cost.**](04-bonus-prove-it-and-count-the-cost.md) Run your test requests as an
+  evaluation, and see what they cost.
+- [**Bonus B: Add a guardrail.**](05-bonus-add-a-guardrail.md) Block bad requests with a hook, or compare two ways to
+  catch prohibited items.
+
+## Design overview
+
+Three pieces, one job each:
+
+| Piece | Its job | You build it in |
+| --- | --- | --- |
+| **Agent** | Talks to people and answers policy questions | Challenge 1 |
+| **Skill** | Collects the details of a request and explains the result | Challenge 3 |
+| **Workflow** | Applies the fixed rules and sends the approval emails | Challenge 2 |
+
+Fixed rules, like supplier status and spend limits, live in the workflow. You'll also check what your build costs.
+That's **FinOps**.
+
+![The whole solution: you ask the agent, which reads two policy files, follows a skill, calls a workflow that checks suppliers and sends approval emails, then explains the result in chat. Evaluation and a hook are bonus parts.](Media/hero-solution.png)
+
+## Tools
+
+- **Copilot Code** builds. It's a tab in the Microsoft Copilot app (`https://copilot.cloud.microsoft`). You tell it
+  what to build, and it creates drafts in your Copilot Studio environment. It asks for your approval along the way.
+- **Copilot Studio** (`https://copilotstudio.microsoft.com`) is where you look at, test, and publish what Code builds.
+  **Preview** chats with your draft agent and shows the activity trace and a credit estimate. **Evaluate** runs
+  scripted test conversations.
+- **Copilot Cowork** (Frontier preview) can build Copilot Studio artifacts too. We built and tested this lab with Code.
+  Cowork results can differ.
+  [Learn more](https://learn.microsoft.com/en-us/copilot/cowork/cowork-create-manage-artifacts){:target="_blank"}
+
+<!-- SCREENSHOT S-01: the Microsoft Copilot app with the Code tab selected and an empty session -->
+
+## Files
+
+Your lab provides:
+
+- Your lab account
+- The name of your Copilot Studio environment
+- A link to the **Zava purchasing** scenario site, which has the files below
+- Your own editable copy of the supplier workbook
+
+The Word files also come as PDFs. Everything in them is fictional.
+<!-- TBD (lab owners): final site name, URL, and library name -->
+
+| File | What it is |
+| --- | --- |
+| `Zava_Company_OnePager` | The company one-pager |
+| `Zava_IT_Equipment_Purchasing_Policy` | The purchasing policy |
+| `Zava_Approved_Supplier_List.xlsx` | The approved supplier list |
+| `Zava_Approver_Summary_Email_Template` | The approval email layout |
+| `Zava_Starter_Questions_and_Test_Requests` | 3 starter questions and 10 test requests, with expected results |
+| `Zava_Purchase_Request_Template` | What a complete request contains |
+
+Bonus A uses three small test files. The links are on that page.
+
+**Next:** [Challenge 1: Stand up the assistant](01-stand-up-the-assistant.md)
