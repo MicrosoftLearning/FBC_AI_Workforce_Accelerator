@@ -87,5 +87,7 @@ Plain-language meanings for the words this lab uses, with links to the official 
   suppliers are eligible.
 - **IT Service Portal.** Where Zava employees send purchasing policy questions and out-of-scope requests, such as
   software, SaaS subscriptions, licenses, IT services, and contractors.
+- **SQ and TR.** The IDs in the starter sheet, [`Zava_Starter_Questions_and_Test_Requests`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Starter_Questions_and_Test_Requests.docx):
+  SQ-1 to SQ-3 are the starter questions, and TR-01 to TR-10 are the test requests.
 
 **Back to:** [Start here](00-start-here.md)

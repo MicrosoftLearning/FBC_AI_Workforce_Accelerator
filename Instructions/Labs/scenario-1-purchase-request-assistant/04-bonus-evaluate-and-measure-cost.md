@@ -1,8 +1,8 @@
 ---
-title: 'Bonus A: Prove it and count the cost'
+title: 'Bonus A: Evaluate and measure cost'
 ---
 
-# Bonus A: Prove it and count the cost
+# Bonus A: Evaluate and measure cost
 
 [Start here](00-start-here.md) › [Challenge 3](03-take-a-request-end-to-end.md) › **Bonus A** (optional)
 
@@ -17,14 +17,6 @@ In this bonus, you run your assistant against the 10 test requests as an evaluat
 credits each conversation uses.
 
 ![Bonus A, the Evaluate tab as a loop: import the 10-request test set, pick test methods, run it, read the results, then change one thing and run again to compare quality and credits.](Media/bonus-a-eval-loop.png)
-
-## You're done when
-
-- [ ] An evaluation with 10 conversations has at least one finished run.
-- [ ] For each run, you wrote down the passes per method, the total credits, and the credits per conversation.
-- [ ] You can explain one failure (or one pass, if everything passed) using the transcript and the **Capability use**
-      result.
-- [ ] You made one change, ran again, and can say whether quality, cost, or both changed.
 
 ## Requirements
 
@@ -44,32 +36,39 @@ Three test methods score every conversation:
 
 Download
 [`Zava_Purchase_Requests_Test_Set.csv`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/Allfiles/scenario-1-purchase-request-assistant/Zava_Purchase_Requests_Test_Set.csv).
-On your agent's **Evaluate** tab, create an evaluation, name it, import the file as **Conversations**, add the test
-methods, and run it. Set up the methods like this:
+It holds the 10 test requests (TR-01 to TR-10) from the starter sheet. On your agent's **Evaluate** tab, create an
+evaluation, name it, import the file as **Conversations**, add the test methods, and run it. Set up the methods like
+this:
 
 - **Capability use:** choose both your workflow tool and your skill.
-- **Keyword match:** type the keywords yourself after the import. Use the exact outcome label, such as
-  `Needs manager approval`. For TR-10, use `Within policy`, because that conversation ends there.
+- **Keyword match:** add the keywords yourself after the import, because the CSV has no keyword column. Use the exact
+  outcome label, such as `Needs manager approval`. For TR-10 (the webcam request), use `Within policy`, because that
+  conversation ends there.
 - For more than one keyword in a conversation, choose **All**. With **Any**, a second keyword such as `Tier 2` lets a
   wrong answer pass on one match.
-- Avoid apostrophes in keywords. The model may write a curly one, and matching is literal.
+
+> [!note]
+> Avoid apostrophes in keywords. The model may write a curly apostrophe, and keyword matching is literal, so a straight
+> one won't match.
 
 <!-- SCREENSHOT S-15: the Evaluate tab with 10 imported conversations and the three test methods added -->
 
 ## Read the results
 
-Write down the credits for all 10 conversations. Then open at least three and read each in detail: the transcript, the
-tools used or unused, the keyword hits, and the credits. A keyword hit shows only that the word appeared, so judge the
-answer from the transcript and the **Capability use** result.
+Write down the passes per method, the total credits, and the credits per conversation. Then open at least three
+conversations and read each in detail: the transcript, the tools used or unused, the keyword hits, and the credits. A
+keyword hit shows only that the word appeared, so judge each answer from the transcript and the **Capability use**
+result. Explain one failure, or one pass if everything passed.
 
 <!-- SCREENSHOT S-16: one conversation result with the transcript, the Capability use panel, keyword hits and credits -->
 
 ## Change one thing and compare
 
 Make one change that fixes a failure or lowers the cost per conversation. If everything passed, try a change that
-lowers the cost. Run the evaluation again and compare, even if nothing improves. Each run reports credits, and each
-conversation shows its own, so compare a conversation where the agent searched knowledge with one where it didn't.
-AI-based scores can vary between runs, so run an important case twice before you decide.
+lowers the cost. Run the evaluation again and say whether quality, cost, or both changed, even if nothing improved.
+Each run reports credits, and each conversation shows its own, so compare a conversation where the agent searched
+knowledge with one where it didn't. AI-based scores can vary between runs, so run an important case twice before you
+decide.
 
 <details markdown="block">
 <summary><strong>Stretch: test the edges</strong></summary>
@@ -104,14 +103,10 @@ Rough numbers from our own test build. Yours can differ, so use them to spot som
 
 | What you see | Try this |
 | --- | --- |
-| The run button is dimmed | Name the evaluation. The button stays off until it has a name. |
 | A test method you need isn't there | The methods you can pick vary by environment. Use the ones you have, record the missing one as *not tested*, and read the transcript by hand. |
-| The import fails | Import the set as **Conversations**. The header must be `conversationNumber,question,response`, and a set can hold up to 20 conversations. |
-| The import still fails | Run a chat in Preview, then choose **Use your test chat conversation**. Or enter the ten requests by hand. Nine are one turn each, and TR-10 needs two turns. |
-| The first run asks for an account | Choose your lab account in the profile and connections prompt. |
+| The import fails | Import the set as **Conversations**. The header must be `conversationNumber,question,response`, and a set can hold up to 20 conversations. If it still fails, enter the ten requests by hand: nine are one turn each, and TR-10 needs two turns. |
 | Everything fails **Capability use** | Open a conversation. The **Capability use** panel lists what ran and what didn't. If the workflow is **Unused**, read the transcript to see why. Typical causes: the agent asked a question the fixed script couldn't answer, or it answered from its own reasoning. |
 | The script and your agent disagree | Evaluation conversations have fixed user turns. If your agent asks for a department, the script can't answer and the run ends. Don't edit the test. Fix the agent so it asks only for what the policy requires. |
-| Time is running out | Record the cases you didn't run as *not tested*. |
 
 <details markdown="block">
 <summary><strong>Learn more</strong></summary>

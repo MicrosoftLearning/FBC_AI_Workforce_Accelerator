@@ -28,14 +28,6 @@ A **hook** runs a workflow when an event happens. A **Pre tool use** hook runs b
 
 ![Bonus B: a hook checks the agent's call to Zava Purchase Check before it runs. Valid requests go through; bad ones, such as a zero quantity, are denied with a reason.](Media/bonus-b-hook.png)
 
-### You're done when
-
-- [ ] The hook exists, is scoped to `Zava Purchase Check` only, and uses the failure mode **Stop**.
-- [ ] For a request with a quantity of 0, the hook's own workflow run shows a `deny` decision and its reason.
-- [ ] The purchase workflow doesn't run for that request, and the agent tells the user what is wrong.
-- [ ] A normal request still goes through.
-- [ ] You can say what the hook adds to the cost of every tool call.
-
 ### Requirements
 
 The hook runs before `Zava Purchase Check`, and only that tool. Its own small workflow, named
@@ -64,16 +56,21 @@ The hook receives the tool name and the parameters the agent wants to send. To b
 Ask Code to add the hook. If Code can't, open the agent's top menu (**…**) in Copilot Studio and choose **Hooks**. If
 **Hooks** isn't in the menu, the feature may not be enabled for you yet. Take Option 2.
 
-In the hook dialog, you can create a starter workflow with the right fields. Keep its field names, build your checks
-on top, and publish it before you select it for the hook. Save the agent afterwards.
+In the hook dialog, create a starter workflow with the right fields. Build your checks on top, publish it, and select
+it for the hook. Save the agent afterwards.
+
+> [!note]
+> A hook accepts only a workflow whose inputs and outputs match the event, so keep the starter workflow's field names.
 
 <!-- SCREENSHOT S-17: the agent three-dots menu with Hooks, and the hook dialog (Pre tool use, tool, workflow, Stop) -->
 
 ### Test it
 
 Test in **Preview**. Make the agent call the tool with a quantity of 0, for example by telling it to run the purchase
-check with those exact values. If the agent refuses first, the hook never runs, so check the activity trace for the tool
-call. Then open the hook's workflow run and look for `deny` and its reason. Finally, send a normal request.
+check with those exact values. If the agent refuses first, the hook never runs, so check the activity trace for the
+tool call. Then open the hook's workflow run and look for `deny` and its reason. The purchase workflow doesn't run for
+that request, and the agent tells the user what is wrong. Finally, send a normal request and confirm it still goes
+through.
 
 <!-- SCREENSHOT S-18: the hook workflow run showing the deny decision and its reason -->
 
@@ -83,14 +80,7 @@ call. Then open the hook's workflow run and look for `deny` and its reason. Fina
 
 ## Option 2: Compare two ways to catch prohibited items
 
-Policy section 8.1 lists prohibited items. Build the rule two ways and decide which one you'd trust.
-
-### You're done when
-
-- [ ] You have an eight-row comparison table with the outcome and the cost for each approach.
-- [ ] You wrote a recommendation: which approach you'd ship, and why.
-- [ ] You named who owns the decision when the two approaches disagree. Policy section 12 says who owns the policy.
-- [ ] You can say what the **Classify** step adds to the cost.
+Section 8.1 of the [purchasing policy](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_IT_Equipment_Purchasing_Policy.docx) lists prohibited items. Build the rule two ways and decide which one you'd trust.
 
 ### Requirements
 
@@ -122,6 +112,9 @@ for the borderline items.
 Work out each approach's cost from its own runs. Count the steps that ran and multiply by the per-step cost from
 Challenge 2. Then add any extra **Classify** charge your environment reports.
 
+Write a recommendation: which approach you'd ship, and why. Name who owns the decision when the two approaches
+disagree. Section 12 of the policy says who owns it.
+
 > **FinOps checkpoint:** A **Classify** step is an AI step. It adds a usage-based charge on top of the per-step charge.
 > Look at your table and note what the extra charge buys you.
 
@@ -146,4 +139,4 @@ Challenge 2. Then add any extra **Classify** charge your environment reports.
 
 </details>
 
-**Previous:** [Challenge 3](03-take-a-request-end-to-end.md) | **Also optional:** [Bonus A: Prove it and count the cost](04-bonus-prove-it-and-count-the-cost.md)
+**Previous:** [Challenge 3](03-take-a-request-end-to-end.md) | **Also optional:** [Bonus A: Evaluate and measure cost](04-bonus-evaluate-and-measure-cost.md)

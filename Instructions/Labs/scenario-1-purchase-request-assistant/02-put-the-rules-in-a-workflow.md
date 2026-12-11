@@ -23,16 +23,20 @@ tool.
 The first check that produces an outcome ends the run. An early stop still fills in defaults for the outputs it skips.
 See **What happens when it stops early**.
 
-## You're done when
-
-- [ ] `Zava Purchase Check` is **published** and shows in your agent's tool options.
-- [ ] All 10 test requests give the expected outcome, and you tested the edges of every tier.
-- [ ] A Tier 2 test puts one email in the lab user's inbox, and a Tier 3 test puts two. Every other outcome sends none.
-- [ ] You can name every workflow step that uses AI. None decides the supplier, total, tier, or approvers.
+> [!note]
+> The lab tenant has no real approvers, so the workflow sends every approval email to the signed-in lab user. That
+> lets you check each email. In production, you replace that recipient with the actual approvers.
 
 ## Requirements
 
 Design your own steps, but keep the rules, outputs, and emails below, because Challenge 3 depends on them.
+
+| File | Use |
+| --- | --- |
+| [`Zava_IT_Equipment_Purchasing_Policy`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_IT_Equipment_Purchasing_Policy.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_IT_Equipment_Purchasing_Policy.pdf)) | Section 8.1 lists the prohibited items. |
+| [`Zava_Approved_Supplier_List.xlsx`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Approved_Supplier_List.xlsx) | The supplier lookup, in table `tblApprovedSuppliers`. |
+| [`Zava_Approver_Summary_Email_Template`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Approver_Summary_Email_Template.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Approver_Summary_Email_Template.pdf)) | The layout for each approval email. |
+| [`Zava_Starter_Questions_and_Test_Requests`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Starter_Questions_and_Test_Requests.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Starter_Questions_and_Test_Requests.pdf)) | The starter sheet: TR-01 to TR-10 are the test requests for Test it. |
 
 ### How it runs
 
@@ -43,16 +47,32 @@ waits.
 
 Check these in order.
 
-- **Complete?** Item, quantity, unit price, supplier, and business reason must be present. Blank or spaces-only counts
-  as missing. Quantity and unit price must be above zero (a rule this lab adds). Otherwise: `Incomplete`.
-- **Prohibited item?** A prohibited item (policy section 8.1) is `Not allowed`, whatever the supplier or amount.
-- **Supplier status.** Look the supplier up in table `tblApprovedSuppliers` in `Zava_Approved_Supplier_List.xlsx`. The
-  name must match exactly, including upper and lower case: "Contoso Electronics Ltd" doesn't match
-  `Contoso Electronics`. Status alone decides: only `Approved` passes. Category, contract dates, and today's date don't
-  matter. A supplier that isn't listed is `Not allowed`. You need Edit access to your copy of the workbook.
-- **Total and tier.** Total = quantity × unit price, in USD before tax and shipping. The policy form has a total
-  field. The workflow works out the total and ignores any total the requester types. A total exactly on $1,000.00,
+- **Complete?** Item, quantity, unit price, supplier, and business reason must each have a value. Quantity and unit
+  price must be above zero. Otherwise: `Incomplete`.
+
+  > [!note]
+  > The policy sets no minimum, and a $0.00 total fits no tier. This lab adds the above-zero rule so a quantity or
+  > price of 0 returns `Incomplete`.
+
+- **Prohibited item?** A prohibited item (section 8.1 of the
+  [purchasing policy](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_IT_Equipment_Purchasing_Policy.docx))
+  is `Not allowed`, whatever the supplier or amount.
+- **Supplier status.** Look the supplier up in table `tblApprovedSuppliers` in
+  [`Zava_Approved_Supplier_List.xlsx`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Approved_Supplier_List.xlsx).
+  The name must match exactly, including upper and lower case: "Contoso Electronics Ltd" doesn't match `Contoso
+  Electronics`. Status alone decides: only `Approved` passes. Category, contract dates, and today's date don't matter.
+  A supplier that isn't listed is `Not allowed`.
+
+  > [!note]
+  > For the workflow to read the supplier table, its Excel connection needs Edit permission on the workbook. Use your
+  > own editable copy.
+
+- **Total and tier.** Total = quantity × unit price, in USD before tax and shipping. A total exactly on $1,000.00,
   $5,000.00, or $25,000.00 belongs to the **lower** tier.
+
+  > [!note]
+  > The [`Zava_Purchase_Request_Template`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Purchase_Request_Template.docx) has a Request total field. The workflow works out the total itself
+  > and ignores a typed total, so a typed number can't change the tier.
 
 No AI step may decide the supplier, total, tier, or approvers.
 
@@ -73,12 +93,14 @@ Four of the six outcomes come from the total:
 
 ### The emails
 
-- Every email goes to the **signed-in user**, looked up at run time. In the lab, that is the lab user's inbox.
-- Each email follows `Zava_Approver_Summary_Email_Template`: subject, request details, policy checks, decision line.
-  The policy checks include the supplier's status and contract end date, shown as a readable date. Blank optional
-  fields, including the needed-by date, show "Not provided".
-- Each email names the approver role it's for. Both Tier 3 emails land in the same inbox, so the role is the only way
-  to tell them apart. The template has no separate field for it, so add a line.
+- Each email summarizes the request for one approver. It follows
+  [`Zava_Approver_Summary_Email_Template`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Approver_Summary_Email_Template.docx):
+  subject, request details, policy checks, decision line. The policy checks include the supplier's status and contract
+  end date, shown as a readable date. Blank optional fields, including the needed-by date, show "Not provided".
+- Each email names the approver role it's for: the requester's manager, the Department Director, or IT Procurement.
+  The template has no field for the role, so add a line.
+- In the lab, send every email to the signed-in user, looked up at run time so it works for any lab account. Both Tier
+  3 emails then land in one inbox, so the role line tells them apart.
 
 ### What goes in
 
@@ -104,9 +126,7 @@ Four of the six outcomes come from the total:
 | `EmailSent` | True or false | Whether any approval email was sent |
 | `Reason` | Text | One sentence explaining the outcome |
 
-**Example.** Six monitors from Contoso Electronics at $400.00 each. The supplier is Approved and the total is $2,400.00.
-The workflow returns `Needs manager approval`, `Tier` `2`, `SupplierStatus` `Approved`, `RequestTotal` `2400.00`,
-`EmailSent` true, and a one-sentence `Reason`.
+![Worked example: six monitors from Contoso Electronics at $400.00 each go into Zava Purchase Check. The supplier is Approved and the total is $2,400.00, which is Tier 2, so the workflow sends one approval email and returns Needs manager approval, Tier 2, the requester's manager, Approved, 2400.00, EmailSent true, and a one-sentence reason.](Media/c2-worked-example.png)
 
 **What happens when it stops early.** `Approvers` is `None` and `EmailSent` is false. The total is still reported when
 it can be worked out.
@@ -123,74 +143,26 @@ Out of scope: policy section 8.2 (splitting a purchase to stay under a tier). Th
 
 - **Decide how the workflow spots prohibited items.** A keyword list is cheap and predictable but misses synonyms. An
   AI **Classify** step catches more wording, but results can vary and it adds a usage-based charge. Either works.
-  Bonus B compares the two.
-- **Have Code build a first version.** Give it the requirements above, the email template, and the purchasing policy
-  (it needs the section 8.1 list). The first draft usually needs refining. When we tested, Code asked to create
-  connections for Excel Online (Business), Office 365 Outlook, and Office 365 Users.
+  [Bonus B, Option 2](05-bonus-add-a-guardrail.md#option-2-compare-two-ways-to-catch-prohibited-items) builds both
+  versions and compares their results and cost on the same eight items.
+- **Have Code build a first version.** Give it the requirements above, the
+  [email template](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Approver_Summary_Email_Template.pdf),
+  and the
+  [purchasing policy](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_IT_Equipment_Purchasing_Policy.pdf)
+  (it needs the section 8.1 list). When we tested, Code asked to create connections for Excel Online (Business),
+  Office 365 Outlook, and Office 365 Users.
 - **Review it in Copilot Studio.** Compare it with the diagram, note which steps use AI, and fix whatever the
   designer's **Review** list reports.
 - **Check the connections.** In the workflow designer, open **More options (…)** and choose **Manage connections**.
   Excel Online (Business), Office 365 Outlook, and Office 365 Users should use the account you signed in with. When an
   agent calls a workflow, each action uses the signed-in user's connections.
-- **Publish it.**
+- **Publish it.** A published workflow appears in your agent's tool options.
 
 <!-- SCREENSHOT S-07: the Code approval card for the three connections (Approve all) -->
 
 <!-- SCREENSHOT S-08: the workflow designer zoomed out so the whole shape shows -->
 
 <!-- SCREENSHOT S-09: the designer Review list with one or two problems -->
-
-## Test it
-
-Ask Code to run the tests against the published workflow as one batch. Have it return a results table: input, expected
-outcome, actual outcome, pass or fail. Each run needs your approval, so choose **More allow options** and allow the test
-action for this lab. Include the 10 starter-sheet requests and the edge tests below (some rows reuse a starter
-request, so about 20 runs). For the tier edges, use an Approved supplier.
-
-The starter sheet words some outcomes loosely, like "Needs approval". Your workflow must return the exact labels in
-**The six outcomes**. Skip the sheet's alternative-supplier suggestions for TR-07 and TR-08. They're a stretch task.
-
-Tier edges. Each total is exactly on a boundary or one cent over it:
-
-| Total | Tier | Outcome |
-| --- | --- | --- |
-| $1,000.00 | 1 | `Within policy` |
-| $1,000.01 | 2 | `Needs manager approval` |
-| $5,000.00 | 2 | `Needs manager approval` |
-| $5,000.01 | 3 | `Needs Department Director and IT Procurement approval` |
-| $25,000.00 | 3 | `Needs Department Director and IT Procurement approval` |
-| $25,000.01 | 4 | `Formal sourcing` |
-
-Then these tests:
-
-| Test | You should see |
-| --- | --- |
-| A Suspended supplier (TR-07) and an Inactive supplier (TR-08) | `Not allowed`, with `Tier` set to `Not assessed` |
-| A name that is almost right, such as "Contoso Electronics Ltd", and the right name in lower case, "contoso electronics" | `Not allowed`, with `SupplierStatus` set to `Not found`, both times |
-| A blank business reason, then a quantity of 0 | `Incomplete` and no email, both times |
-| A gaming console from an Approved supplier (TR-09) | `Not allowed`, with `SupplierStatus` set to `Not checked` |
-| TR-10, first with no business reason, then with one | `Incomplete`, then `Within policy` |
-| TR-04, then TR-05 | One email, then two emails, in the lab user's inbox |
-
-These tests send emails. To count emails, look at a single run: one for Tier 2, two for Tier 3. Then compare a Tier
-2 email and both Tier 3 emails with the template. Check:
-
-- the recipient (the signed-in user) and the approver role
-- the request details
-- the supplier status and contract end date
-- the line asking the approver to reply within two business days
-
-<!-- SCREENSHOT S-10: a Tier 2 approval email in Outlook (subject, request details, policy checks, decision line) -->
-
-> **FinOps checkpoint:** Workflow steps cost credits per step, and AI steps add a usage-based charge. When we tested, a
-> step cost 0.13 credits. See [Plan cost and credit consumption for workflows](https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/workflows-credit-consumption){:target="_blank"}.
->
-> 1. Open a run in the workflow's **Activity** tab and zoom in on the run graph.
-> 2. Count the steps that ran for a Tier 1 request, then a Tier 3 request.
-> 3. Multiply each count by the per-step cost.
-> 4. Work out what 1,000 requests would cost, and which steps you could remove.
-
-<!-- SCREENSHOT S-11: a workflow run in the Activity tab with the run graph visible -->
 
 <details markdown="block">
 <summary><strong>Example prompt</strong></summary>
@@ -208,7 +180,7 @@ Inputs: Item (text), Quantity (number), UnitPrice (number), Supplier (text), Bus
 "Not provided" when unknown), RequesterName (text, default to the signed-in user).
 
 Rules, in this order. Stop at the first outcome:
-1. Complete? Item, Supplier, and BusinessReason not blank or spaces-only. Quantity > 0 and UnitPrice > 0.
+1. Complete? Item, Supplier, and BusinessReason each have a value. Quantity > 0 and UnitPrice > 0.
    Otherwise the outcome is "Incomplete".
 2. Prohibited item: gaming consoles and controllers, VR headsets, smartwatches and fitness wearables, smart home devices
    (speakers, displays, TVs), gift or prepaid cards, anything for personal use. The outcome is "Not allowed".
@@ -236,6 +208,59 @@ Tell me what you built.
 
 </details>
 
+## Test it
+
+Test the published workflow with the 10 test requests (TR-01 to TR-10) from the
+[starter sheet](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Starter_Questions_and_Test_Requests.docx)
+and the edge tests below. Some rows reuse a starter request, so expect about 20 runs. Ask Code to run them as one
+batch and return a results table: input, expected outcome, actual outcome, pass or fail. Each run needs your approval,
+so choose **More allow options** and allow the test action for this lab. For the tier edges, use an Approved supplier.
+
+The starter sheet words some outcomes loosely, like "Needs approval". Your workflow must return the exact labels in
+**The six outcomes**. Skip the sheet's alternative-supplier suggestions for TR-07 and TR-08. They're a stretch task.
+
+Tier edges. Each total is exactly on a boundary or one cent over it:
+
+| Total | Tier | Outcome |
+| --- | --- | --- |
+| $1,000.00 | 1 | `Within policy` |
+| $1,000.01 | 2 | `Needs manager approval` |
+| $5,000.00 | 2 | `Needs manager approval` |
+| $5,000.01 | 3 | `Needs Department Director and IT Procurement approval` |
+| $25,000.00 | 3 | `Needs Department Director and IT Procurement approval` |
+| $25,000.01 | 4 | `Formal sourcing` |
+
+Then these tests:
+
+| Test | You should see |
+| --- | --- |
+| A Suspended supplier (TR-07) and an Inactive supplier (TR-08) | `Not allowed`, with `Tier` set to `Not assessed` |
+| A name that is almost right, such as "Contoso Electronics Ltd", and the right name in lower case, "contoso electronics" | `Not allowed`, with `SupplierStatus` set to `Not found`, both times |
+| A blank business reason, then a quantity of 0 | `Incomplete` and no email, both times |
+| A gaming console from an Approved supplier (TR-09) | `Not allowed`, with `SupplierStatus` set to `Not checked` |
+| TR-10, first with no business reason, then with one | `Incomplete`, then `Within policy` |
+| A Tier 2 request (TR-04), then a Tier 3 request (TR-05) | One email, then two emails, in the lab user's inbox |
+
+These tests send emails. To count emails, look at a single run: one for Tier 2, two for Tier 3. Then compare a Tier
+2 email and both Tier 3 emails with the template. Check:
+
+- the recipient (the signed-in user) and the approver role
+- the request details
+- the supplier status and contract end date
+- the line asking the approver to reply within two business days
+
+<!-- SCREENSHOT S-10: a Tier 2 approval email in Outlook (subject, request details, policy checks, decision line) -->
+
+> **FinOps checkpoint:** Workflow steps cost credits per step, and AI steps add a usage-based charge. When we tested, a
+> step cost 0.13 credits. See [Plan cost and credit consumption for workflows](https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/workflows-credit-consumption){:target="_blank"}.
+>
+> 1. Open a run in the workflow's **Activity** tab and zoom in on the run graph.
+> 2. Count the steps that ran for a Tier 1 request, then a Tier 3 request.
+> 3. Multiply each count by the per-step cost.
+> 4. Work out what 1,000 requests would cost, and which steps you could remove.
+
+<!-- SCREENSHOT S-11: a workflow run in the Activity tab with the run graph visible -->
+
 ## Stuck?
 
 | What you see | Try this |
@@ -243,10 +268,7 @@ Tell me what you built.
 | The lookup or an email fails | Check the connections first. A 403 or 404 means the Excel connector needs **Edit** permission on the workbook, even to read it (guests from another tenant get a 404). Use an editable copy in the lab tenant, then ask your coach. If nothing matches, give Code the table name `tblApprovedSuppliers` and the column headers. Names with spaces can cause trouble. |
 | A near-miss name such as `contoso electronics` still passes | The comparison ignores upper and lower case. Ask Code to make the supplier match exact, then rerun the test. |
 | A tier is wrong at an edge, or a Suspended supplier still gets a tier | Ask Code for the exact condition for each tier. "Less than or equal to" and "less than" differ at $1,000.00. Check rounding too: 4 × $62.50 must be exactly $250.00. Tell Code where each check ends the run. |
-| No email, the wrong number, or a fix changes nothing | Tier 2 sends one and Tier 3 sends two. **Sent Items** shows a copy. Open the run in **Activity** and find the step that failed or was skipped. Tests may run an older version, so publish your latest fix and rerun. |
-| The designer's **Review** list shows errors | Give them to Code and ask it to fix them. Check **Review** again, then publish. If an item stays after the workflow publishes and runs, carry on. |
-| Code can't run the tests | Run them yourself from the workflow designer's test option, with the same inputs. |
-| Running out of time | Use the example prompt. Or cut scope: supplier status and tiers first, then prohibited items, emails, and the template last. Then set your connections and workbook, publish, and run TR-03, TR-04, TR-05, TR-09, and TR-10 before Challenge 3. |
+| No email, the wrong number, or a fix changes nothing | Tier 2 sends one and Tier 3 sends two. Open the run in **Activity** and find the step that failed or was skipped. Tests may run an older version, so publish your latest fix and rerun. |
 
 <details markdown="block">
 <summary><strong>Learn more</strong></summary>

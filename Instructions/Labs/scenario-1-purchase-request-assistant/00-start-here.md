@@ -1,7 +1,7 @@
 ---
 lab:
     title: 'Scenario 1: Build the Zava Purchase Request Assistant in Copilot Studio'
-    description: 'Use Copilot Code to build an agent, a workflow, and a skill that answer purchasing policy questions and take a purchase request from first message to approval email. Then prove it works and see what it costs.'
+    description: 'Use Copilot Code to build an agent, a workflow, and a skill that answer purchasing policy questions and take a purchase request from first message to approval email. Then evaluate the assistant and measure what it costs.'
     duration: 120 # Duration in minutes.
     level: 300
     islab: true
@@ -34,8 +34,8 @@ Example conversation with the finished agent:
 ## What you'll do
 
 Each challenge lists a goal, requirements, and tests. Each has a **Stuck?** table, and the core challenges add an
-example prompt. The [help page](help.md) covers problems that can occur anywhere, and the [glossary](glossary.md)
-defines terms. A coach can help at any point.
+example prompt and a **FinOps checkpoint** that measures the credits your build uses. The [help page](help.md) covers
+problems that can occur anywhere, and the [glossary](glossary.md) defines terms. A coach can help at any point.
 
 1. [**Challenge 1: Stand up the assistant.**](01-stand-up-the-assistant.md) Build an agent that answers policy
    questions from two files.
@@ -46,8 +46,8 @@ defines terms. A coach can help at any point.
 
 Two optional bonuses, in either order:
 
-- [**Bonus A: Prove it and count the cost.**](04-bonus-prove-it-and-count-the-cost.md) Run your test requests as an
-  evaluation, and see what they cost.
+- [**Bonus A: Evaluate and measure cost.**](04-bonus-evaluate-and-measure-cost.md) Score your 10 test requests on the
+  **Evaluate** tab, change one thing, and compare quality and credits.
 - [**Bonus B: Add a guardrail.**](05-bonus-add-a-guardrail.md) Block bad requests with a hook, or compare two ways to
   catch prohibited items.
 
@@ -61,8 +61,8 @@ Three pieces, one job each:
 | **Skill** | Collects the details of a request and explains the result | Challenge 3 |
 | **Workflow** | Applies the fixed rules and sends the approval emails | Challenge 2 |
 
-Fixed rules, like supplier status and spend limits, live in the workflow. You'll also check what your build costs.
-That's **FinOps**.
+Fixed rules, like supplier status and spend limits, live in the workflow. Each has one right answer, so a workflow
+step applies it the same way on every run, with no model reasoning.
 
 ![The whole solution: you ask the agent, which reads two policy files, follows a skill, calls a workflow that checks suppliers and sends approval emails, then explains the result in chat. Evaluation and a hook are bonus parts.](Media/hero-solution.png)
 
@@ -88,17 +88,17 @@ Your lab provides:
 - A link to the **Zava purchasing** scenario site, which has the files below
 - Your own editable copy of the supplier workbook
 
-The Word files also come as PDFs. Everything in them is fictional.
-<!-- TBD (lab owners): final site name, URL, and library name -->
+Everything in the files is fictional.
+<!-- TBD (lab owners): final site name, URL, and library name. The file links below point at the GitHub repo for review; replace them with the lab site links. -->
 
 | File | What it is |
 | --- | --- |
-| `Zava_Company_OnePager` | The company one-pager |
-| `Zava_IT_Equipment_Purchasing_Policy` | The purchasing policy |
-| `Zava_Approved_Supplier_List.xlsx` | The approved supplier list |
-| `Zava_Approver_Summary_Email_Template` | The approval email layout |
-| `Zava_Starter_Questions_and_Test_Requests` | 3 starter questions and 10 test requests, with expected results |
-| `Zava_Purchase_Request_Template` | What a complete request contains |
+| [`Zava_Company_OnePager`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Company_OnePager.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Company_OnePager.pdf)) | The company one-pager |
+| [`Zava_IT_Equipment_Purchasing_Policy`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_IT_Equipment_Purchasing_Policy.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_IT_Equipment_Purchasing_Policy.pdf)) | The purchasing policy |
+| [`Zava_Approved_Supplier_List.xlsx`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Approved_Supplier_List.xlsx) | The approved supplier list |
+| [`Zava_Approver_Summary_Email_Template`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Approver_Summary_Email_Template.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Approver_Summary_Email_Template.pdf)) | The approval email layout |
+| [`Zava_Starter_Questions_and_Test_Requests`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Starter_Questions_and_Test_Requests.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Starter_Questions_and_Test_Requests.pdf)) | The starter sheet: 3 starter questions (SQ-1 to SQ-3) and 10 test requests (TR-01 to TR-10), with expected results |
+| [`Zava_Purchase_Request_Template`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Purchase_Request_Template.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Purchase_Request_Template.pdf)) | What a complete request contains |
 
 Bonus A uses three small test files. The links are on that page.
 

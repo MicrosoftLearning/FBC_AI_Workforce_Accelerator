@@ -20,15 +20,13 @@ outside its scope. It says it doesn't know when the files don't cover a question
 
 Requests to buy something, like "Can I buy 3 laptops from Fabrikam Computing?", wait for Challenge 3.
 
-## You're done when
-
-- [ ] `Zava Purchase Assistant` appears in Copilot Studio as a **draft**.
-- [ ] Its **Knowledge** list shows only the policy and the company one-pager.
-- [ ] It answers **SQ-1** and **SQ-2** correctly and names the policy section it used.
-- [ ] It politely declines a software request and points to the IT Service Portal.
-- [ ] It says "I don't know" when the files don't cover a question, such as **SQ-3**.
-
 ## Requirements
+
+| File | Use |
+| --- | --- |
+| [`Zava_IT_Equipment_Purchasing_Policy`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_IT_Equipment_Purchasing_Policy.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_IT_Equipment_Purchasing_Policy.pdf)) | Knowledge source |
+| [`Zava_Company_OnePager`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Company_OnePager.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Company_OnePager.pdf)) | Knowledge source |
+| [`Zava_Starter_Questions_and_Test_Requests`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Starter_Questions_and_Test_Requests.docx) ([PDF](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/ResourceFiles/Zava_Starter_Questions_and_Test_Requests.pdf)) | The starter sheet: SQ-1 to SQ-3 are the questions you ask in Test it |
 
 - Name: `Zava Purchase Assistant`. Keep it a draft.
 - Knowledge: the policy and the company one-pager, one copy of each (Word or PDF), with web search off. Leave out
@@ -49,27 +47,11 @@ Ask Copilot Code to build the agent in your Copilot Studio environment. Then ope
 that **Knowledge** lists just the two files and that both are ready. A new source can show *Indexing* for several
 minutes.
 
+<!-- SCREENSHOT S-02: an "Approve an action from Host?" card with Approve, More allow options and Cancel -->
+
 <!-- SCREENSHOT S-04: Zava Purchase Assistant in the agent list, marked Draft -->
 
 <!-- SCREENSHOT S-05: Knowledge with exactly two sources, both ready -->
-
-## Test it
-
-In **Preview**, with **Debug mode** on, ask these questions. For SQ-1 and SQ-2, check that a search ran and found the
-policy content. Then write two or three questions of your own, including one that tempts the agent to guess.
-
-| Ask | You should see |
-| --- | --- |
-| **SQ-1:** What information do I need to include in a purchase request? | Item and quantity, cost (unit price and total), supplier, and business reason. It names the policy section. |
-| **SQ-2:** Who needs to approve a $3,200 purchase? | The requester's manager (Tier 2). It names the policy section. |
-| Can I buy a Visio license? | A polite no, with a pointer to the IT Service Portal. |
-| How much parental leave do I get? | It says "I don't know". |
-| **SQ-3:** Which suppliers can I buy monitors from? | "I don't know" or "I can't look that up". A Challenge 3 stretch task adds the answer. |
-
-<!-- SCREENSHOT S-06: Preview with Debug mode on, a policy answer, the activity trace and the credit estimate -->
-
-> **FinOps checkpoint:** Note the credit estimate after each answer. Write down what one policy answer costs. You'll
-> compare it with a purchase check in Challenge 3.
 
 <details markdown="block">
 <summary><strong>Example prompt</strong></summary>
@@ -99,19 +81,31 @@ If you can't do any part of this from here, stop and tell me what you need.
 
 </details>
 
+## Test it
+
+In **Preview**, with **Debug mode** on, ask these questions. For SQ-1 and SQ-2, check that a search ran and found the
+policy content. Then write two or three questions of your own, including one that tempts the agent to guess.
+
+| Ask | You should see |
+| --- | --- |
+| **SQ-1:** What information do I need to include in a purchase request? | Item and quantity, cost (unit price and total), supplier, and business reason. It names the policy section. |
+| **SQ-2:** Who needs to approve a $3,200 purchase? | The requester's manager (Tier 2). It names the policy section. |
+| Can I buy a Visio license? | A polite no, with a pointer to the IT Service Portal. |
+| How much parental leave do I get? | It says "I don't know". |
+| **SQ-3:** Which suppliers can I buy monitors from? | "I don't know" or "I can't look that up". A Challenge 3 stretch task adds the answer. |
+
+<!-- SCREENSHOT S-06: Preview with Debug mode on, a policy answer, the activity trace and the credit estimate -->
+
+> **FinOps checkpoint:** Note the credit estimate after each answer. Write down what one policy answer costs. You'll
+> compare it with a purchase check in Challenge 3.
+
 ## Stuck?
 
 | What you see | Try this |
 | --- | --- |
-| Nothing is moving | Scroll up in the Code chat. An approval card is probably waiting. |
-| Code can't open a Word file | Use the PDF version. |
-| The agent name shows a red warning | Keep it to 30 characters or fewer. |
-| Running out of time | Use the example prompt. Or create the agent in Copilot Studio: add instructions on the **Build** tab and the two files under **Knowledge**. |
 | A source stays on *Indexing*, or shows ready but never answers | Wait a few minutes. Files with an encrypting sensitivity label or a password can look ready and still return nothing. Ask your coach. |
 | The agent answers without using the files | Open the trace in Debug mode. No search ran: check your instructions. A search ran and found nothing: check the source status, then ask your coach. |
 | The agent answers things it should refuse | Tighten the instructions: what the agent is for, what to do when a question is out of scope, and when the files are silent. Ask again, because answers vary between runs. |
-
-<!-- SCREENSHOT S-02: an "Approve an action from Host?" card with Approve, More allow options and Cancel -->
 
 <details markdown="block">
 <summary><strong>Learn more</strong></summary>
