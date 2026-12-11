@@ -84,14 +84,25 @@ Section 8.1 of the [purchasing policy](https://github.com/MicrosoftLearning/FBC_
 
 ### Requirements
 
-Build two versions of the prohibited-item rule. One is a **keyword or phrase list**. The other is an AI **Classify**
-step, which asks an AI model to put an item into one of your categories. Build them in one separate test workflow named
-`Zava Prohibited Item Compare`, so they don't send emails or change `Zava Purchase Check`. Give it two text inputs:
-`Item`, and `Approach`, which is `Keywords` or `Classify` and picks the version that runs. Publish it so you can test it
-directly.
+- Two versions of the prohibited-item rule. One is a **keyword or phrase list**. The other is an AI **Classify** step,
+  which asks an AI model to put an item into one of your categories.
+- One separate test workflow, `Zava Prohibited Item Compare`, holds both, so they don't send emails or change `Zava
+  Purchase Check`. It takes two text inputs: `Item`, and `Approach`, which is `Keywords` or `Classify` and picks the
+  version that runs. Publish it so you can test it directly.
+- A comparison table with one row for each of the eight items in Test it, recording the outcome and the cost of each
+  approach.
+- A recommendation: which approach you'd ship, and why. Name who owns the decision when the two approaches disagree.
+  Section 12 of the policy says who owns it.
 
-Run each of these eight items through both versions, one run per version. They are the eight rows of your comparison
-table, which records the outcome and the cost of each approach:
+### Build it
+
+Ask Code to build both versions. For the **Classify** version, give each category a clear description and add examples
+for the borderline items.
+
+### Test it
+
+Run each of these eight items through both versions, one run per version. Record the outcome and the cost of each
+approach in your table:
 
 - a gaming console
 - a VR headset
@@ -104,16 +115,8 @@ table, which records the outcome and the cost of each approach:
 
 Some items have no single right answer, such as "a gaming laptop". Note that in your table.
 
-### Build it and decide
-
-Ask Code to build both versions. For the **Classify** version, give each category a clear description and add examples
-for the borderline items.
-
 Work out each approach's cost from its own runs. Count the steps that ran and multiply by the per-step cost from
 Challenge 2. Then add any extra **Classify** charge your environment reports.
-
-Write a recommendation: which approach you'd ship, and why. Name who owns the decision when the two approaches
-disagree. Section 12 of the policy says who owns it.
 
 > **FinOps checkpoint:** A **Classify** step is an AI step. It adds a usage-based charge on top of the per-step charge.
 > Look at your table and note what the extra charge buys you.

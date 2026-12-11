@@ -13,18 +13,21 @@ About 20 minutes. Stuck? Jump to [Stuck?](#stuck) or open the [help page](help.m
 A few hand-typed chats can't show whether a change fixed one answer and broke another, or what each conversation
 costs.
 
-In this bonus, you run your assistant against the 10 test requests as an evaluation. You find what fails and see the
-credits each conversation uses.
+In this bonus, you build an evaluation for your assistant. It runs the 10 test requests, scores each answer, and
+reports the credits each conversation uses.
 
 ![Bonus A, the Evaluate tab as a loop: import the 10-request test set, pick test methods, run it, read the results, then change one thing and run again to compare quality and credits.](Media/bonus-a-eval-loop.png)
 
 ## Requirements
 
-The evaluation lives on your agent's **Evaluate** tab. It imports `Zava_Purchase_Requests_Test_Set.csv` as
-**Conversations** and runs them as you, so the tools can use your connections. Tier 2 and Tier 3 conversations send
-emails to the lab user's inbox.
+| File | Use |
+| --- | --- |
+| [`Zava_Purchase_Requests_Test_Set.csv`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/Allfiles/scenario-1-purchase-request-assistant/Zava_Purchase_Requests_Test_Set.csv) | All 10 test requests (TR-01 to TR-10), one conversation each, with the expected answer for each |
 
-Three test methods score every conversation:
+- An evaluation on your agent's **Evaluate** tab that imports the file as **Conversations** and runs all 10.
+- Three test methods score every conversation.
+- Your notes list, for each run, the passes per method, the total credits, and the credits per conversation.
+- Your notes say whether quality, cost, or both changed after one change to the agent and a second run.
 
 | Method | What it checks |
 | --- | --- |
@@ -32,18 +35,21 @@ Three test methods score every conversation:
 | **Capability use** | Whether the agent used the workflow tool and the skill you expect |
 | **Keyword match** | Whether the answer contains the keywords you list for that conversation |
 
+> [!note]
+> The evaluation runs as you, so the tools use your connections. Tier 2 and Tier 3 conversations send emails to the lab
+> user's inbox.
+
 ## Build it
 
 Download
 [`Zava_Purchase_Requests_Test_Set.csv`](https://github.com/MicrosoftLearning/FBC_AI_Workforce_Accelerator/raw/main/Allfiles/scenario-1-purchase-request-assistant/Zava_Purchase_Requests_Test_Set.csv).
-It holds the 10 test requests (TR-01 to TR-10) from the starter sheet. On your agent's **Evaluate** tab, create an
-evaluation, name it, import the file as **Conversations**, add the test methods, and run it. Set up the methods like
-this:
+On your agent's **Evaluate** tab, create an evaluation, name it, import the file as **Conversations**, add the three
+test methods, and run it. Set up the methods like this:
 
 - **Capability use:** choose both your workflow tool and your skill.
-- **Keyword match:** add the keywords yourself after the import, because the CSV has no keyword column. Use the exact
-  outcome label, such as `Needs manager approval`. For TR-10 (the webcam request), use `Within policy`, because that
-  conversation ends there.
+- **Keyword match:** add the keywords yourself after the import, because the CSV has no keyword column. The expected
+  answer for each conversation starts with its outcome label, such as `Needs manager approval`. Use that label as the
+  keyword. For TR-10 (the webcam request), use `Within policy`, because that conversation ends there.
 - For more than one keyword in a conversation, choose **All**. With **Any**, a second keyword such as `Tier 2` lets a
   wrong answer pass on one match.
 
@@ -53,11 +59,17 @@ this:
 
 <!-- SCREENSHOT S-15: the Evaluate tab with 10 imported conversations and the three test methods added -->
 
-## Read the results
+## Test it
 
-Write down the passes per method, the total credits, and the credits per conversation. Then open at least three
-conversations and read each in detail: the transcript, the tools used or unused, the keyword hits, and the credits. A
-keyword hit shows only that the word appeared, so judge each answer from the transcript and the **Capability use**
+Run the evaluation and open the results.
+
+| Check | You should see |
+| --- | --- |
+| The run | A result for all 10 conversations under each of the three test methods, the total credits, and the credits for each conversation |
+| At least three conversations | The transcript, the tools used or unused, the keyword hits, and the credits |
+| The **Capability use** panel | What ran and what didn't, for the workflow tool and the skill |
+
+A keyword hit shows only that the word appeared, so judge each answer from the transcript and the **Capability use**
 result. Explain one failure, or one pass if everything passed.
 
 <!-- SCREENSHOT S-16: one conversation result with the transcript, the Capability use panel, keyword hits and credits -->

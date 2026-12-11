@@ -203,7 +203,7 @@ workflow.
 
 ## Clean up
 
-When you're done with the challenges and bonuses you want, save your results tables and notes. Follow your coach's
+Save your results tables and notes. Follow your coach's
 instructions for cleaning up the lab environment. In the lab tenant, delete only what you created: the agent, the
 workflows, your test emails, and any connections nothing else uses.
 
