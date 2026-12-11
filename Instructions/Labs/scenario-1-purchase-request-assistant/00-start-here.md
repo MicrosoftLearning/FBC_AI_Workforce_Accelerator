@@ -81,13 +81,6 @@ step applies it the same way on every run, with no model reasoning.
 
 ## Files
 
-Your lab provides:
-
-- Your lab account
-- The name of your Copilot Studio environment
-- A link to the **Zava purchasing** scenario site, which has the files below
-- Your own editable copy of the supplier workbook
-
 Everything in the files is fictional.
 <!-- TBD (lab owners): final site name, URL, and library name. The file links below point at the GitHub repo for review; replace them with the lab site links. -->
 
