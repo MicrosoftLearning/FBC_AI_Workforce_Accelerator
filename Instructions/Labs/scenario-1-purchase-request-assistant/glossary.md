@@ -27,10 +27,14 @@ Plain-language meanings for the words this lab uses, with links to the official 
 - **Copilot Code.** A tab in the Microsoft Copilot app where you describe what you want and it builds Copilot Studio
   drafts. It asks your approval before it changes your environment.
   [Learn more](https://learn.microsoft.com/en-us/copilot/code/get-started){:target="_blank"}
-- **Copilot Cowork.** A Microsoft 365 Copilot experience that can also create and manage Copilot Studio artifacts from
-  plain language (Frontier preview).
+- **Copilot Cowork.** A tab in the Microsoft Copilot app that carries out tasks across Microsoft 365. With the Copilot
+  Studio skill, it also builds Copilot Studio agents and workflows from a description.
   [Learn more](https://learn.microsoft.com/en-us/copilot/cowork/cowork-create-manage-artifacts){:target="_blank"}
-- **Copilot Studio.** Where your agent, workflow, and skill live. You use it to look at, test, and fix what Code builds.
+- **Copilot Studio skill.** What lets Code or Cowork create and manage Copilot Studio agents and workflows from a
+  description. The skill you build in Challenge 3 belongs to your agent.
+  [Learn more](https://learn.microsoft.com/en-us/copilot/cowork/cowork-create-manage-artifacts){:target="_blank"}
+- **Copilot Studio.** Where your agent, workflow, and skill live. You use it to look at, test, and fix what Code or
+  Cowork builds.
 - **Microsoft Copilot harness.** The Copilot Studio authoring experience this lab uses. New agents open with **Build**,
   **Preview**, **Evaluate**, and **Monitor** tabs.
 - **Tenant and environment.** The tenant is the organization your lab account belongs to. The environment is the space

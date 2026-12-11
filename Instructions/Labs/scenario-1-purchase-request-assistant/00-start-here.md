@@ -68,14 +68,14 @@ step applies it the same way on every run, with no model reasoning.
 
 ## Tools
 
-- **Copilot Code** builds. It's a tab in the Microsoft Copilot app (`https://copilot.cloud.microsoft`). You tell it
-  what to build, and it creates drafts in your Copilot Studio environment. It asks for your approval along the way.
-- **Copilot Studio** (`https://copilotstudio.microsoft.com`) is where you look at, test, and publish what Code builds.
-  **Preview** chats with your draft agent and shows the activity trace and a credit estimate. **Evaluate** runs
-  scripted test conversations.
-- **Copilot Cowork** (Frontier preview) can build Copilot Studio artifacts too. We built and tested this lab with Code.
-  Cowork results can differ.
-  [Learn more](https://learn.microsoft.com/en-us/copilot/cowork/cowork-create-manage-artifacts){:target="_blank"}
+- **Copilot Code or Copilot Cowork** builds. Both are tabs in the Microsoft Copilot app
+  (`https://copilot.cloud.microsoft`). Describe what you want and either one creates drafts in your Copilot Studio
+  environment. The lab examples use Code, which asks for your approval before it changes your environment.
+- **The Copilot Studio skill** lets Code or Cowork create and manage Copilot Studio agents and workflows from a
+  description.
+  [Reference](https://learn.microsoft.com/en-us/copilot/cowork/cowork-create-manage-artifacts){:target="_blank"}
+- **Copilot Studio** (`https://copilotstudio.microsoft.com`) is where you test what gets built. **Preview** chats with
+  your draft agent and shows the activity trace and a credit estimate. **Evaluate** runs scripted test conversations.
 
 <!-- SCREENSHOT S-01: the Microsoft Copilot app with the Code tab selected and an empty session -->
 
